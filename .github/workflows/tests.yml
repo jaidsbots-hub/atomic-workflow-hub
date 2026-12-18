@@ -13,10 +13,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
+      - name: Restore full source bundle
+        run: python scripts/restore_source_archive.py
       - name: Install dependencies
+        working-directory: source/atomic_workflow_hub
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt ".[dev]"
+          python -m pip install -r requirements.txt
+          python -m pip install ".[dev]"
       - name: Run tests
+        working-directory: source/atomic_workflow_hub
         run: python -m pytest -q
+      - name: Compile Python sources
+        working-directory: source/atomic_workflow_hub
+        run: python -m compileall -q src app.py
