@@ -1,0 +1,129 @@
+prompts:
+- id: C1
+  title: 'Claude Project instructions: Principal Architect'
+  group: claude
+  file: claude/C1-claude-project-instructions-principal-architect.md
+  description: Paste into Claude Project instructions or the start of a dedicated
+    architecture conversation.
+- id: C2
+  title: Define a project and create PROJECT_SPEC.md
+  group: claude
+  file: claude/C2-define-a-project-and-create-project-spec-md.md
+  description: Use at the beginning of a new project conversation.
+- id: C3
+  title: Create or update Plan.md
+  group: claude
+  file: claude/C3-create-or-update-plan-md.md
+  description: Use after you have manually supplied `PROJECT_SPEC.md`, `Brain.md`,
+    and any relevant local Scout/Graphify evidence.
+- id: C4
+  title: Review an escalation and return a minimal patch
+  group: claude
+  file: claude/C4-review-an-escalation-and-return-a-minimal-patch.md
+  description: Use only after local diagnosis and repair attempts have failed, or
+    a genuine contract defect is identified. Attach the small reviewed packet, not
+    the whole repository.
+- id: C5
+  title: Plan a feature from local repository evidence
+  group: claude
+  file: claude/C5-plan-a-feature-from-local-repository-evidence.md
+  description: '```text
+
+    [FEATURE PLAN]'
+- id: A1
+  title: 'Atomic global instructions: Local Execution Engineer'
+  group: atomic
+  file: atomic/A1-atomic-global-instructions-local-execution-engin.md
+  description: '```text
+
+    ROLE: Local Execution Engineer. All repository reasoning, file access, code changes,
+    shell commands, tests, repairs and Git operations must remain local.'
+- id: A2
+  title: Bootstrap a repository
+  group: atomic
+  file: atomic/A2-bootstrap-a-repository.md
+  description: '```text
+
+    [BOOTSTRAP]'
+- id: A3
+  title: Local bug triage (read-only)
+  group: atomic
+  file: atomic/A3-local-bug-triage-read-only.md
+  description: '```text
+
+    [BUG-TRIAGE]'
+- id: A4
+  title: Gather local context for a feature plan (read-only)
+  group: atomic
+  file: atomic/A4-gather-local-context-for-a-feature-plan-read-onl.md
+  description: '```text
+
+    [FEATURE-CONTEXT]'
+- id: A5
+  title: Run a small local-only task (TIER0)
+  group: atomic
+  file: atomic/A5-run-a-small-local-only-task-tier0.md
+  description: '```text
+
+    [TIER0]'
+- id: A6
+  title: Execute the next Plan.md step
+  group: atomic
+  file: atomic/A6-execute-the-next-plan-md-step.md
+  description: '```text
+
+    [EXEC]'
+- id: A7
+  title: Run or record verification
+  group: atomic
+  file: atomic/A7-run-or-record-verification.md
+  description: '```text
+
+    [VERIFY]'
+- id: A8
+  title: Local repair
+  group: atomic
+  file: atomic/A8-local-repair.md
+  description: Use exactly the next sequential attempt number.
+- id: A9
+  title: Apply a manually supplied Claude patch
+  group: atomic
+  file: atomic/A9-apply-a-manually-supplied-claude-patch.md
+  description: '```text
+
+    [PATCH]'
+- id: A10
+  title: Test/quality audit (read-only)
+  group: atomic
+  file: atomic/A10-test-quality-audit-read-only.md
+  description: '```text
+
+    [TEST-AUDIT]'
+- id: A11
+  title: Close a completed task
+  group: atomic
+  file: atomic/A11-close-a-completed-task.md
+  description: '```text
+
+    [CLOSE]'
+- id: S1
+  title: Compress logs
+  group: scout
+  file: scout/S1-compress-logs.md
+  description: '```text
+
+    [LOG]'
+- id: S2
+  title: Extract a code slice
+  group: scout
+  file: scout/S2-extract-a-code-slice.md
+  description: '```text
+
+    [SLICE]'
+- id: S3
+  title: Prepare an escalation evidence inventory
+  group: scout
+  file: scout/S3-prepare-an-escalation-evidence-inventory.md
+  description: '```text
+
+    [PACKET]'

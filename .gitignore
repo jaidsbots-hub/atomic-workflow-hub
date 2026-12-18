@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+.streamlit/secrets.toml
+.env
+*.sqlite3
+*.log
+# Test and build artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local app state and generated archives
+data/
+*.zip
+.DS_Store

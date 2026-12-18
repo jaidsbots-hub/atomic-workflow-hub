@@ -1,0 +1,198 @@
+version: 1
+workflows:
+  new_project:
+    title: Start a new project
+    description: Define requirements in Claude, bootstrap the repository locally, plan the scaffold, execute bounded steps, verify and close.
+    steps:
+      - prompt_id: C2
+        actor: claude
+        label: 'Define project and create PROJECT_SPEC.md'
+        when: 'At the beginning of a new project.'
+      - prompt_id: A2
+        actor: atomic
+        label: 'Bootstrap repository and create Brain.md, Plan.md, STATE.md'
+        when: 'After the repository exists and PROJECT_SPEC.md is saved.'
+      - prompt_id: C3
+        actor: claude
+        label: 'Create scaffold Plan.md (TASK TYPE: SCAFFOLD)'
+        when: 'After sending PROJECT_SPEC.md and Brain.md to Claude.'
+      - prompt_id: A6
+        actor: atomic
+        label: 'Execute the next atomic scaffold step'
+        when: 'After importing Plan.md; repeat per step.'
+      - prompt_id: A7
+        actor: atomic
+        label: 'Verify the current step or final Verification Gate'
+        when: 'After implementation or whenever a check is pending.'
+      - prompt_id: A8
+        actor: atomic
+        label: 'Repair a failed step (attempt 1, 2, then 3 stops for escalation)'
+        when: 'Only after a real failing check.'
+      - prompt_id: C4
+        actor: claude
+        label: 'Review unresolved failure and return minimal patch'
+        when: 'Only after local repair attempts or a proven contract defect; manual handoff.'
+      - prompt_id: A9
+        actor: atomic
+        label: 'Apply manually returned Claude patch'
+        when: 'After reviewing and importing Claude''s response.'
+      - prompt_id: A11
+        actor: atomic
+        label: 'Close after verified commit and clean working tree'
+        when: 'Only when all close preconditions are proven.'
+  bug:
+    title: Fix a bug
+    description: Diagnose locally first; use TIER0 for isolated changes or Claude planning for larger contract-level work.
+    steps:
+      - prompt_id: A3
+        actor: atomic
+        label: 'Local read-only bug triage'
+        when: 'Start with expected/actual behavior, reproduction and observed error.'
+      - prompt_id: A5
+        actor: atomic
+        label: 'Execute isolated fix (TIER0)'
+        when: 'Only when the change is at most two files and does not change a cross-module contract.'
+      - prompt_id: C3
+        actor: claude
+        label: 'Create formal bug-fix Plan.md'
+        when: 'For multi-file or contract-level fixes; provide PROJECT_SPEC.md, Brain.md and targeted evidence.'
+      - prompt_id: A6
+        actor: atomic
+        label: 'Execute the next planned bug-fix step'
+        when: 'After importing the reviewed Plan.md.'
+      - prompt_id: A7
+        actor: atomic
+        label: 'Verify original reproduction and regression checks'
+        when: 'After every fix or repair.'
+      - prompt_id: A8
+        actor: atomic
+        label: 'Repair failed local check (bounded attempts)'
+        when: 'Only after a check actually fails.'
+      - prompt_id: S1
+        actor: scout
+        label: 'Compress failure logs'
+        when: 'When logs are too long for useful review.'
+      - prompt_id: S2
+        actor: scout
+        label: 'Extract exact source slice'
+        when: 'When Claude needs a narrow code excerpt.'
+      - prompt_id: S3
+        actor: scout
+        label: 'Prepare escalation evidence inventory'
+        when: 'Only for unresolved failures; no automatic transmission.'
+      - prompt_id: C4
+        actor: claude
+        label: 'Review escalation and return minimal patch'
+        when: 'After human review of the packet.'
+      - prompt_id: A9
+        actor: atomic
+        label: 'Apply manually supplied Claude patch'
+        when: 'After reviewing the patch.'
+      - prompt_id: A11
+        actor: atomic
+        label: 'Close verified task'
+        when: 'After commit and clean working tree.'
+  feature:
+    title: Add a new feature
+    description: Tiny isolated enhancements may use TIER0; larger features gather local evidence and receive a focused Claude plan.
+    steps:
+      - prompt_id: A5
+        actor: atomic
+        label: 'Implement tiny isolated feature (TIER0)'
+        when: 'Only if at most two files and no contract/architecture change.'
+      - prompt_id: A4
+        actor: atomic
+        label: 'Gather local feature context (read-only)'
+        when: 'For larger features before Claude planning.'
+      - prompt_id: S2
+        actor: scout
+        label: 'Extract relevant symbols, callers and signatures'
+        when: 'Only if additional precise code slices are needed.'
+      - prompt_id: C5
+        actor: claude
+        label: 'Create focused feature Plan.md'
+        when: 'After supplying PROJECT_SPEC.md, Brain.md and targeted local evidence.'
+      - prompt_id: A6
+        actor: atomic
+        label: 'Execute the next implementation step'
+        when: 'After importing the reviewed Plan.md; repeat per step.'
+      - prompt_id: A7
+        actor: atomic
+        label: 'Verify step and final Verification Gate'
+        when: 'After each implementation step.'
+      - prompt_id: A8
+        actor: atomic
+        label: 'Repair a failed check (bounded attempts)'
+        when: 'Only after an observed failure.'
+      - prompt_id: S3
+        actor: scout
+        label: 'Prepare reviewed escalation inventory'
+        when: 'If local repair is exhausted or contract defect found.'
+      - prompt_id: C4
+        actor: claude
+        label: 'Review unresolved escalation'
+        when: 'After reviewing the small evidence packet.'
+      - prompt_id: A9
+        actor: atomic
+        label: 'Apply manually supplied Claude patch'
+        when: 'After reviewing the returned patch.'
+      - prompt_id: A11
+        actor: atomic
+        label: 'Close verified feature'
+        when: 'After review, commit and clean working tree.'
+  audit:
+    title: Test for bugs / quality audit
+    description: Perform a read-only audit first; only repair confirmed defects after explicit authorization.
+    steps:
+      - prompt_id: A10
+        actor: atomic
+        label: 'Run read-only test and quality audit'
+        when: 'Start with a repository, subsystem, feature or recent-change scope.'
+      - prompt_id: S1
+        actor: scout
+        label: 'Compress logs as needed'
+        when: 'If diagnostic output is too long.'
+      - prompt_id: S2
+        actor: scout
+        label: 'Extract suspicious code slice as needed'
+        when: 'If an audit finding needs precise review.'
+      - prompt_id: A3
+        actor: atomic
+        label: 'Triage a confirmed defect'
+        when: 'Only for a confirmed defect selected for repair.'
+      - prompt_id: A5
+        actor: atomic
+        label: 'Fix confirmed isolated defect (TIER0)'
+        when: 'Only after user authorizes an isolated fix.'
+      - prompt_id: C3
+        actor: claude
+        label: 'Plan multi-step defect fix'
+        when: 'Only after user authorizes a larger fix.'
+      - prompt_id: A6
+        actor: atomic
+        label: 'Execute authorized fix plan'
+        when: 'After importing the reviewed Plan.md.'
+      - prompt_id: A7
+        actor: atomic
+        label: 'Verify fix and regression tests'
+        when: 'After fixes or repairs.'
+      - prompt_id: A8
+        actor: atomic
+        label: 'Repair failed check (bounded attempts)'
+        when: 'Only after an observed failure.'
+      - prompt_id: S3
+        actor: scout
+        label: 'Prepare escalation packet inventory'
+        when: 'If an authorized fix remains blocked.'
+      - prompt_id: C4
+        actor: claude
+        label: 'Review unresolved escalation'
+        when: 'After reviewing selected evidence.'
+      - prompt_id: A9
+        actor: atomic
+        label: 'Apply reviewed Claude patch'
+        when: 'After human approval.'
+      - prompt_id: A11
+        actor: atomic
+        label: 'Close verified task'
+        when: 'After commit and clean working tree.'

@@ -1,0 +1,12 @@
+[project]
+name = "atomic-workflow-hub"
+version = "0.1.0"
+description = "Local-first AI development workflow hub for Atomic Chat"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
