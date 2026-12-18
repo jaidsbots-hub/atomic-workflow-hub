@@ -18,6 +18,16 @@ A local-first Windows workflow manager that integrates the prompts and scenario 
 - Manual Plan.md import with a backup of any pre-existing Plan.md.
 - SQLite event history, pending approvals, and task progress.
 
+## Get the complete application source
+
+The repository's source bundle is split into eight small Base64 files under `dist/` to fit GitHub upload limits. From the repository root, run:
+
+```powershell
+python scripts/restore_source_archive.py
+```
+
+The script verifies the reconstructed archive's SHA-256 and extracts the complete source to `source/atomic_workflow_hub/`. See [dist/README.md](dist/README.md) for details.
+
 ## Important boundary
 
 Atomic Chat's API provides model inference. The Hub supplies a small tool loop so a model with compatible function/tool calling can inspect the selected repository. It does **not** assume that every Atomic-served model can call tools reliably. If tool calling is unsupported or malformed, the app reports that error rather than pretending the task ran.
@@ -37,7 +47,7 @@ The Hub does not commit, push, run migrations, or silently install dependencies.
 
 ## Install
 
-1. Extract this folder somewhere stable, for example `C:\AI-Workflow\AtomicWorkflowHub`.
+1. Extract the source folder somewhere stable, for example `C:\AI-Workflow\AtomicWorkflowHub`.
 2. Right-click `setup_windows.ps1` and choose **Run with PowerShell**, or run it from a PowerShell terminal:
 
    ```powershell
